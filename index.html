@@ -754,6 +754,16 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
 .ask-ex button{border:0;border-radius:999px;background:var(--surface-soft);padding:7px 12px;font:500 13px/1 var(--f-body);color:var(--body);cursor:pointer}
 .ask-ex button:hover{background:var(--surface-card);color:var(--ink)}
 @media (max-width:640px){.ask{margin-bottom:36px}.ask-box{height:52px;padding:0 12px 0 16px}.ask-in{font-size:16px}.ask-kbd{display:none}.ask-row{gap:12px;padding:10px 8px}.ask-row .im{width:64px}.ask-row .st{display:none}}
+/* TOP 100 줄: 홈 목록 항목과 같은 모양에 순위 번호와 썸네일을 왼쪽에 둔다. 번호는 줄 가운데 높이에 맞춘다. */
+.post.rk{grid-template-columns:44px 176px minmax(0,1fr);gap:8px 24px;align-items:center}
+.post.rk>.no{grid-column:1;grid-row:1;align-self:center;font:900 28px/1 "Pretendard Variable",Pretendard,sans-serif;letter-spacing:-1.21px;font-variant-numeric:tabular-nums;color:var(--ink);-webkit-user-select:none;user-select:none}
+.post.rk>.no.n3{font-size:24px;letter-spacing:-1.6px}
+.post.rk>.thumb{grid-column:2;grid-row:1;width:176px}
+.post.rk>.body{grid-column:3;grid-row:1}
+.post.rk .tlead .top{display:none}
+.post.rk .added{font:400 12px/1.4 var(--f-body);color:var(--faint);margin-top:-6px}
+@media (max-width:1200px){.post.rk{grid-template-columns:40px 144px minmax(0,1fr);gap:8px 20px}.post.rk>.thumb{width:144px}}
+@media (max-width:640px){.post.rk{grid-template-columns:30px 96px minmax(0,1fr);gap:8px 12px}.post.rk>.thumb{display:block;width:96px;border-radius:8px}.post.rk>.no{font-size:22px}.post.rk>.no.n3{font-size:18px}}
 
 /* 10안: 검색 중심 첫 화면 + 배너는 작은 카드 */
 .hero.hero-ask{height:auto;overflow:visible;z-index:5;cursor:auto;touch-action:auto;user-select:auto;-webkit-user-select:auto;padding:calc(var(--nav-h,65px) + 72px) 0 60px;text-align:center}
@@ -931,8 +941,7 @@ function rankPage(role,sort){
   const own=x=>x.sub?x.n:x.n.split("/")[0];
   const usePod=false;
   const pod=!usePod?"":list.slice(0,3).map((x,i)=>`<a class="pd" href="${ghHref(x)}" target="_blank" rel="noopener"><span class="no">${i+1}</span><h2>${esc(shortName(x))}</h2><div class="ow">${esc(own(x))} · ${topicOf(x.t).name}</div><p>${esc(brief(x))}</p><div class="ft">${recB(x)}<span class="big">${STAR}${fmt(x.s)}</span></div></a>`).join("");
-  const rows=list.slice(usePod?3:0).map((x,i)=>{const t=topicOf(x.t);const no=i+(usePod?4:1);
-    return `<div class="rrow"><span class="no${no>=100?" n3":""}">${no}</span><div class="rbody"><h2><a href="${ghHref(x)}" target="_blank" rel="noopener">${esc(shortName(x))}</a>${recB(x)}</h2><p class="desc">${esc(x.d)}</p>${useHtml(x,role)}${noteHtml(x)}${tagsHtml(x)}${(sort==="new"||sort==="old")&&x.added?`<span class="added">${fmtDate(x.added)}</span>`:""}</div><div class="meter"><span class="st">${STAR}${fmt(x.s)}</span><div class="bar"><i style="width:${Math.max(2,Math.round(x.s/top*100))}%"></i></div></div></div>`}).join("");
+  const rows=list.slice(usePod?3:0).map((x,i)=>post(x,role,{no:i+(usePod?4:1),added:(sort==="new"||sort==="old")&&x.added?`<span class="added">${fmtDate(x.added)}</span>`:""})).join("");
   $("#feed").innerHTML=(usePod?`<div class="podium">${pod}</div>`:"")+`<div class="rows">${rows||`<p class="empty">조건에 맞는 항목이 없어요.</p>`}</div>`;
   $("#pcount").textContent=list.length;
 }
@@ -968,7 +977,7 @@ function tagsHtml(x,lead=""){const t=topicOf(x.t),lang=langOf(x);
   const rest=all.map((s,i)=>{const d=i<4,m=mob.has(i);return d&&m?"":cls(s,d?"pm":m?"pd":"")}).join("");
   const kws=(x.tags||[]).filter(k=>!lang||kwLabel(k).toLowerCase()!==String(lang).toLowerCase()).map(k=>`<button type="button" class="chip kw" data-kw="${esc(k)}">${esc(kwLabel(k))}</button>`).join("");
   return `<div class="tags">${lead}${vis}<span class="tmorew${all.length<=4?" only4":""}"><button type="button" class="tmore" aria-expanded="false" aria-label="태그 더 보기"><i></i><i></i></button><span class="tpop" role="dialog" aria-label="태그" hidden>${rest}${kws}</span></span></div>`}
-function post(x,role){
+function post(x,role,rk){
   const t=topicOf(x.t);const isRepo=x.kind==="repo",noLink=x.kind==="name";
   const [owner,name]=noLink?["저장소 없음",cap(x.n)]:isRepo?[x.sub?x.n:x.n.split("/")[0],shortName(x)]:[new URL(x.site).hostname.replace(/^www\./,""),cap(x.n)];
   const href=noLink?"":isRepo?ghHref(x):x.site;
@@ -976,10 +985,10 @@ function post(x,role){
     isRepo?`<span><span class="star">${STAR}</span>${fmt(x.s)}</span>`:noLink?"링크 미등록":"웹사이트",esc(x.l)].filter(Boolean).join('<span class="sep">/</span>');
   const frag=useHtml(x,role);
 
-  return `<article class="post">
+  return `<article class="post${rk?" rk":""}">${rk?`<span class="no${rk.no>=100?" n3":""}">${rk.no}</span>`:""}
     <div class="body">
       <p class="desc">${esc(x.d)}</p>${frag}${noteHtml(x)}
-      ${tagsHtml(x,`<span class="tlead">${noLink?`<span class="nm">${esc(name)}</span>`:`<a class="nm" href="${href}" target="_blank" rel="noopener">${esc(name)}</a>`}${recB(x)}</span>`)}
+      ${tagsHtml(x,`<span class="tlead">${noLink?`<span class="nm">${esc(name)}</span>`:`<a class="nm" href="${href}" target="_blank" rel="noopener">${esc(name)}</a>`}${recB(x)}</span>`)}${rk&&rk.added||""}
     </div>
     ${thumbHtml(x,href,isRepo?"GitHub":"사이트",name)}
   </article>`;
