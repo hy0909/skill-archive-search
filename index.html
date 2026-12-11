@@ -792,11 +792,11 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
 .bcard .sub{font:400 14px/1.45 var(--f-body);color:rgba(255,255,255,.66)}
 .bcard .go{position:absolute;top:18px;right:18px;font:600 12px/1 var(--f-body);color:rgba(255,255,255,.75);padding:7px 11px;border-radius:999px;background:rgba(255,255,255,.1)}
 /* 배너 카드: 연한 바탕 + 어두운 글씨. 카드마다 원래 강조색(--glow)을 옅게 깔아 톤을 맞춤 */
-.bcard{background:color-mix(in srgb,var(--glow) 16%,#fbfbfc);color:#16181d;box-shadow:inset 0 0 0 1px rgba(17,24,39,.06)}
+.bcard{background:color-mix(in srgb,var(--glow) 16%,#fbfbfc);color:#16181d;box-shadow:none;border:0}
 .bcard::before{background:radial-gradient(70% 120% at 100% -10%,color-mix(in srgb,var(--glow) 55%,transparent) 0%,transparent 70%)}
 .bcard .sub{color:#5b6170}
 .bcard .go{color:#2a2e37;background:rgba(255,255,255,.7);box-shadow:inset 0 0 0 1px rgba(17,24,39,.07)}
-.bcard:hover{box-shadow:inset 0 0 0 1px rgba(17,24,39,.1),0 6px 18px rgba(17,24,39,.08)}
+.bcard:hover{box-shadow:0 6px 18px rgba(17,24,39,.08)}
 @media (max-width:900px){.bcards{grid-template-columns:repeat(2,minmax(0,1fr))}.hero.hero-ask{padding:calc(var(--nav-h,57px) + 44px) 0 40px}}
 @media (max-width:640px){.bcards{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:82%;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-left:calc(-1 * var(--gx-l));margin-right:calc(-1 * var(--gx-r));padding:0 var(--gx-r) 0 var(--gx-l);scroll-padding-inline:var(--gx-l);margin-bottom:40px}.bcards::-webkit-scrollbar{display:none}.bcard{scroll-snap-align:start;min-height:120px}.hq-s{font-size:15px;margin-bottom:22px}}
 </style>
@@ -832,12 +832,12 @@ body::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:100v
 
 <section class="inner uses" id="uses" aria-labelledby="uses-h">
   <div class="bcards" aria-label="추천 모음">
-    <a class="bcard" href="#all" data-q="ui-design" data-pin="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" style="--glow:rgba(236,72,153,.55)"><span class="go">바로가기</span><strong>디자이너가 만든 서비스처럼 보이게</strong><span class="sub">화면에 남은 AI 흔적을 지우는 스킬</span></a>
-    <a class="bcard" href="#all" data-q="pro-research" data-pin="https://github.com/assafelovic/gpt-researcher" style="--glow:rgba(249,115,22,.5)"><span class="go">바로가기</span><strong>전문가처럼 자료 조사하기</strong><span class="sub">믿을 만한 출처로 보고서 작성하는 스킬</span></a>
-    <a class="bcard" href="#all" data-q="end-to-end" data-pin="https://github.com/garrytan/gstack" style="--glow:rgba(16,185,129,.5)"><span class="go">바로가기</span><strong>기획부터 디자인, 개발까지 한 번에</strong><span class="sub">혼자서도 제품 하나를 끝까지 만드는 스킬</span></a>
-    <a class="bcard" href="#all" data-q="work-os" data-pin="https://github.com/langgenius/dify" style="--glow:rgba(14,165,233,.55)"><span class="go">바로가기</span><strong>팀 전체가 쓰는 사내 AI 만들기</strong><span class="sub">사내 문서와 툴을 에이전트에 잇는 도구</span></a>
-    <a class="bcard" href="#all" data-q="code-optimize" data-pin="https://github.com/vercel-labs/agent-skills" style="--glow:rgba(99,102,241,.6)"><span class="go">바로가기</span><strong>개발자처럼 코드 다듬기</strong><span class="sub">성능과 용량을 함께 챙기는 최적화 스킬</span></a>
-    <a class="bcard" href="#rank" style="--glow:rgba(245,179,1,.5)"><span class="go">바로가기</span><strong>깃허브에서 검증된 TOP 100 스킬</strong><span class="sub">GitHub 저장소에서 스타 수가 가장 많은 스킬 모음</span></a>
+    <a class="bcard" href="#all" data-q="ui-design" data-pin="https://github.com/nextlevelbuilder/ui-ux-pro-max-skill" style="--glow:rgba(236,72,153,.55)"><strong>디자이너가 만든 서비스처럼 보이게</strong><span class="sub">화면에 남은 AI 흔적을 지우는 스킬</span></a>
+    <a class="bcard" href="#all" data-q="pro-research" data-pin="https://github.com/assafelovic/gpt-researcher" style="--glow:rgba(249,115,22,.5)"><strong>전문가처럼 자료 조사하기</strong><span class="sub">믿을 만한 출처로 보고서 작성하는 스킬</span></a>
+    <a class="bcard" href="#all" data-q="end-to-end" data-pin="https://github.com/garrytan/gstack" style="--glow:rgba(16,185,129,.5)"><strong>기획부터 디자인, 개발까지 한 번에</strong><span class="sub">혼자서도 제품 하나를 끝까지 만드는 스킬</span></a>
+    <a class="bcard" href="#all" data-q="work-os" data-pin="https://github.com/langgenius/dify" style="--glow:rgba(14,165,233,.55)"><strong>팀 전체가 쓰는 사내 AI 만들기</strong><span class="sub">사내 문서와 툴을 에이전트에 잇는 도구</span></a>
+    <a class="bcard" href="#all" data-q="code-optimize" data-pin="https://github.com/vercel-labs/agent-skills" style="--glow:rgba(99,102,241,.6)"><strong>개발자처럼 코드 다듬기</strong><span class="sub">성능과 용량을 함께 챙기는 최적화 스킬</span></a>
+    <a class="bcard" href="#rank" style="--glow:rgba(245,179,1,.5)"><strong>깃허브에서 검증된 TOP 100 스킬</strong><span class="sub">GitHub 저장소에서 스타 수가 가장 많은 스킬 모음</span></a>
   </div>
   <div class="uses-hd"><h2 id="uses-h">추천 스킬</h2></div>
   <div class="uses-bar">
